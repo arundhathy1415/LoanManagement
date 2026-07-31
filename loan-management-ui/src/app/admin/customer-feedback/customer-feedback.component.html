@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Customer Feedback</h1>
+  </div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && feedback.length === 0">No feedback submitted yet.</div>
+
+    <table class="data-table" *ngIf="feedback.length > 0">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Question</th>
+          <th>Answer</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of feedback">
+          <td>{{ f.customerName }}</td>
+          <td>{{ f.question }}</td>
+          <td>{{ f.answer }}</td>
+          <td>{{ f.createdAt | date:'mediumDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

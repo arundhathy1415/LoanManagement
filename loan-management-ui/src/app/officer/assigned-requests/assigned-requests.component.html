@@ -1,0 +1,77 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Assigned Requests</h1>
+  </div>
+
+  <div class="alert" [class.alert-success]="!msgIsError" [class.alert-error]="msgIsError" *ngIf="msg">{{ msg }}</div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Background Verification</h3>
+    <div class="empty-state" *ngIf="!loading && backgroundVerifications.length === 0">No background verification tasks assigned.</div>
+
+    <table class="data-table" *ngIf="backgroundVerifications.length > 0">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Loan Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of backgroundVerifications">
+          <td>{{ v.customerName }}</td>
+          <td>{{ v.loanTypeName }}</td>
+          <td>{{ v.amount | number }}</td>
+          <td><span [class]="badgeClass(v.status)">{{ v.status }}</span></td>
+          <td><input class="form-control" style="padding:6px; width:160px;" [(ngModel)]="bgRemarks[v.id]" [disabled]="v.status !== 'Pending'" /></td>
+          <td>
+            <div style="display:flex; gap:6px;" *ngIf="v.status === 'Pending'; else bgDone">
+              <button class="btn btn-success btn-sm" (click)="updateBackground(v.id, 'Verified')">Verify</button>
+              <button class="btn btn-danger btn-sm" (click)="updateBackground(v.id, 'Rejected')">Reject</button>
+            </div>
+            <ng-template #bgDone><small style="color:#94a3b8;">Decision recorded</small></ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Loan Verification</h3>
+    <div class="empty-state" *ngIf="!loading && loanVerifications.length === 0">No loan verification tasks assigned.</div>
+
+    <table class="data-table" *ngIf="loanVerifications.length > 0">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Loan Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of loanVerifications">
+          <td>{{ v.customerName }}</td>
+          <td>{{ v.loanTypeName }}</td>
+          <td>{{ v.amount | number }}</td>
+          <td><span [class]="badgeClass(v.status)">{{ v.status }}</span></td>
+          <td><input class="form-control" style="padding:6px; width:160px;" [(ngModel)]="lvRemarks[v.id]" [disabled]="v.status !== 'Pending'" /></td>
+          <td>
+            <div style="display:flex; gap:6px;" *ngIf="v.status === 'Pending'; else lvDone">
+              <button class="btn btn-success btn-sm" (click)="updateLoanVerification(v.id, 'Approved')">Approve</button>
+              <button class="btn btn-danger btn-sm" (click)="updateLoanVerification(v.id, 'Rejected')">Reject</button>
+            </div>
+            <ng-template #lvDone><small style="color:#94a3b8;">Decision recorded</small></ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

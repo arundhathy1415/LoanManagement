@@ -1,0 +1,38 @@
+<nav class="navbar" *ngIf="auth.currentUser() as user">
+  <div class="navbar-brand">
+    <span class="brand-icon">🏦</span> Loan Management
+  </div>
+
+  <div class="navbar-links">
+    <ng-container *ngIf="user.role === 'Admin'">
+      <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+      <a routerLink="/admin/officers" routerLinkActive="active">Officers</a>
+      <a routerLink="/admin/loan-requests" routerLinkActive="active">Loan Requests</a>
+      <a routerLink="/admin/background-verification" routerLinkActive="active">BG Verification</a>
+      <a routerLink="/admin/loan-verification" routerLinkActive="active">Loan Verification</a>
+      <a routerLink="/admin/feedback-questions" routerLinkActive="active">Feedback Qs</a>
+      <a routerLink="/admin/customer-feedback" routerLinkActive="active">Feedback</a>
+      <a routerLink="/admin/help-reports" routerLinkActive="active">Help</a>
+    </ng-container>
+
+    <ng-container *ngIf="user.role === 'Customer'">
+      <a routerLink="/customer/apply-loan" routerLinkActive="active">Apply Loan</a>
+      <a routerLink="/customer/loan-status" routerLinkActive="active">My Loans</a>
+      <a routerLink="/customer/help" routerLinkActive="active">Help</a>
+      <a routerLink="/customer/feedback" routerLinkActive="active">Feedback</a>
+    </ng-container>
+
+    <ng-container *ngIf="user.role === 'Officer'">
+      <a routerLink="/officer/assigned-requests" routerLinkActive="active">Assigned Requests</a>
+      <a routerLink="/officer/help" routerLinkActive="active">Help</a>
+    </ng-container>
+
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+  </div>
+
+  <div class="navbar-user">
+    <span class="user-name">{{ user.fullName }}</span>
+    <span class="user-role">{{ user.role }}</span>
+    <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>

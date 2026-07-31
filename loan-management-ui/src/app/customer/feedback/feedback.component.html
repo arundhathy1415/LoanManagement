@@ -1,0 +1,22 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Share Your Feedback</h1>
+  </div>
+
+  <div class="alert alert-success" *ngIf="msg">{{ msg }}</div>
+
+  <div class="empty-state" *ngIf="!loading && questions.length === 0">No feedback questions available right now.</div>
+
+  <div class="card" *ngFor="let q of questions">
+    <label style="font-weight:600; display:block; margin-bottom:10px;">{{ q.question }}</label>
+
+    <div *ngIf="!submittedIds.has(q.id)" style="display:flex; gap:8px;">
+      <input class="form-control" placeholder="Your answer..." [(ngModel)]="answers[q.id]" (keyup.enter)="submit(q)" />
+      <button class="btn btn-primary" (click)="submit(q)">Submit</button>
+    </div>
+
+    <div *ngIf="submittedIds.has(q.id)" class="badge badge-approved">Submitted</div>
+  </div>
+</div>

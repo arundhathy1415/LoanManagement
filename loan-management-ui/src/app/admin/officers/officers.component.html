@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Loan Officers</h1>
+  </div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && officers.length === 0">No officers registered yet.</div>
+
+    <table class="data-table" *ngIf="officers.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Registered</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of officers">
+          <td>{{ o.fullName }}</td>
+          <td>{{ o.email }}</td>
+          <td>{{ o.phone || '—' }}</td>
+          <td>{{ o.createdAt | date:'mediumDate' }}</td>
+          <td><span [class]="badgeClass(o.status)">{{ o.status }}</span></td>
+          <td>
+            <ng-container *ngIf="o.status === 'Pending'">
+              <button class="btn btn-success btn-sm" (click)="setStatus(o.userId, 'Approved')">Approve</button>
+              <button class="btn btn-danger btn-sm" (click)="setStatus(o.userId, 'Rejected')">Reject</button>
+            </ng-container>
+            <ng-container *ngIf="o.status === 'Approved'">
+              <button class="btn btn-danger btn-sm" (click)="setStatus(o.userId, 'Rejected')">Reject</button>
+            </ng-container>
+            <ng-container *ngIf="o.status === 'Rejected'">
+              <button class="btn btn-success btn-sm" (click)="setStatus(o.userId, 'Approved')">Approve</button>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

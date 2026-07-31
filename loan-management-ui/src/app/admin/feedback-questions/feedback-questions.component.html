@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Feedback Questions</h1>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Add New Question</h3>
+    <div style="display:flex; gap:8px;">
+      <input class="form-control" placeholder="e.g. How was your experience with our loan officers?" [(ngModel)]="newQuestion" (keyup.enter)="add()" />
+      <button class="btn btn-primary" (click)="add()">Add</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && questions.length === 0">No feedback questions yet.</div>
+
+    <table class="data-table" *ngIf="questions.length > 0">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let q of questions">
+          <td style="min-width:280px;">
+            <span *ngIf="editingId !== q.id">{{ q.question }}</span>
+            <input class="form-control" style="padding:6px;" *ngIf="editingId === q.id" [(ngModel)]="editingText" />
+          </td>
+          <td>
+            <span class="badge" [class.badge-approved]="q.active" [class.badge-rejected]="!q.active">
+              {{ q.active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex; gap:6px;" *ngIf="editingId !== q.id">
+              <button class="btn btn-outline btn-sm" (click)="startEdit(q)">Edit</button>
+              <button class="btn btn-warning btn-sm" (click)="toggleActive(q)">{{ q.active ? 'Deactivate' : 'Activate' }}</button>
+            </div>
+            <div style="display:flex; gap:6px;" *ngIf="editingId === q.id">
+              <button class="btn btn-success btn-sm" (click)="saveEdit(q)">Save</button>
+              <button class="btn btn-outline btn-sm" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

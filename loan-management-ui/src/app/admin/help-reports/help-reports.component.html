@@ -1,0 +1,40 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Help Reports</h1>
+  </div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && reports.length === 0">No help reports raised yet.</div>
+
+    <table class="data-table" *ngIf="reports.length > 0">
+      <thead>
+        <tr>
+          <th>Raised By</th>
+          <th>Subject / Message</th>
+          <th>Status</th>
+          <th>Admin Response</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reports">
+          <td>{{ r.raisedBy }}<br><small style="color:#94a3b8;">{{ r.raisedByRole }}</small></td>
+          <td style="min-width:220px;">
+            <strong>{{ r.subject }}</strong><br>
+            <span style="color:#64748b; font-size:0.85rem;">{{ r.message }}</span>
+          </td>
+          <td><span [class]="badgeClass(r.status)">{{ r.status }}</span></td>
+          <td><input class="form-control" style="padding:6px; width:180px;" [(ngModel)]="responses[r.id]" placeholder="Response..." /></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-warning btn-sm" (click)="update(r.id, 'InProgress')">In Progress</button>
+              <button class="btn btn-success btn-sm" (click)="update(r.id, 'Resolved')">Resolve</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

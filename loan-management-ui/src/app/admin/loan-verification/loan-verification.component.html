@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Loan Verification</h1>
+  </div>
+
+  <div class="alert" [class.alert-success]="!msgIsError" [class.alert-error]="msgIsError" *ngIf="msg">{{ msg }}</div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && items.length === 0">No loan verifications assigned yet.</div>
+
+    <table class="data-table" *ngIf="items.length > 0">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Loan Type</th>
+          <th>Amount</th>
+          <th>Officer</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of items">
+          <td>{{ v.customerName }}</td>
+          <td>{{ v.loanTypeName }}</td>
+          <td>{{ v.amount | number }}</td>
+          <td>{{ v.officerName }}</td>
+          <td><span [class]="badgeClass(v.status)">{{ v.status }}</span></td>
+          <td><input class="form-control" style="padding:6px; width:160px;" [(ngModel)]="remarks[v.id]" /></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm" (click)="update(v.id, 'Approved')">Approve</button>
+              <button class="btn btn-danger btn-sm" (click)="update(v.id, 'Rejected')">Reject</button>
+              <button class="btn btn-outline btn-sm" (click)="remove(v.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

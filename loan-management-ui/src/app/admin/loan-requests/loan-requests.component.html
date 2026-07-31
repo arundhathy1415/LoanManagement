@@ -1,0 +1,64 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Loan Requests</h1>
+  </div>
+
+  <div class="alert alert-success" *ngIf="msg">{{ msg }}</div>
+
+  <div class="card">
+    <div class="empty-state" *ngIf="!loading && requests.length === 0">No loan requests submitted yet.</div>
+
+    <table class="data-table" *ngIf="requests.length > 0">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Loan Type</th>
+          <th>Amount</th>
+          <th>Tenure</th>
+          <th>Status</th>
+          <th>Assigned Officer</th>
+          <th>Assign Officer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of requests">
+          <td>{{ r.customerName }}<br><small style="color:#94a3b8;">{{ r.customerEmail }}</small></td>
+          <td>{{ r.loanTypeName }}</td>
+          <td>{{ r.amount | number }}</td>
+          <td>{{ r.tenureMonths }} mo</td>
+          <td><span [class]="badgeClass(r.status)">{{ r.status }}</span></td>
+          <td>{{ r.assignedOfficerName || '—' }}</td>
+          <td>
+            <div style="display:flex; gap:6px; align-items:center;" *ngIf="canAssignBackground(r) || canAssignLoanVerification(r); else noAction">
+              <select class="form-control" style="width:140px; padding:6px;" [(ngModel)]="selectedOfficer[r.id]">
+                <option [ngValue]="undefined">Select officer</option>
+                <option *ngFor="let o of officers" [ngValue]="o.id">{{ o.fullName }}</option>
+              </select>
+              <button
+                class="btn btn-primary btn-sm"
+                *ngIf="canAssignBackground(r)"
+                (click)="assignBackground(r.id)">BG Verify</button>
+              <button
+                class="btn btn-outline btn-sm"
+                *ngIf="canAssignLoanVerification(r)"
+                (click)="assignLoanVerification(r.id)">Loan Verify</button>
+            </div>
+            <ng-template #noAction>
+              <small style="color:#94a3b8;">
+                <ng-container [ngSwitch]="r.status">
+                  <span *ngSwitchCase="'OfficerAssigned'">Awaiting background verification result</span>
+                  <span *ngSwitchCase="'LoanVerificationAssigned'">Awaiting loan verification result</span>
+                  <span *ngSwitchCase="'Approved'">Loan approved</span>
+                  <span *ngSwitchCase="'Rejected'">Loan rejected</span>
+                  <span *ngSwitchDefault>No action available</span>
+                </ng-container>
+              </small>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
